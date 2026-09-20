@@ -1,0 +1,138 @@
+{
+  "$schema": "../../Projects/tools/bmad-dashboard/packages/contracts/src/schemas/checkpoint-template.schema.json",
+  "schemaVersion": "1.0.0",
+  "templateVersion": "7.0.0",
+  "artifactTypes": [
+    {
+      "id": "idea",
+      "canonicalPath": "idea.md"
+    },
+    {
+      "id": "research",
+      "canonicalPath": "research.md"
+    },
+    {
+      "id": "prd",
+      "canonicalPath": "prd.md"
+    },
+    {
+      "id": "architecture",
+      "canonicalPath": "architecture.md"
+    },
+    {
+      "id": "epics",
+      "canonicalPath": "epics.md"
+    },
+    {
+      "id": "implementation-report",
+      "canonicalPath": "implementation-report.md"
+    },
+    {
+      "id": "review-report",
+      "canonicalPath": "review-report.md"
+    },
+    {
+      "id": "review-addendum",
+      "canonicalPath": "review-addendum.md"
+    },
+    {
+      "id": "evidence",
+      "canonicalPath": "evidence/**"
+    },
+    {
+      "id": "delivery-report",
+      "canonicalPath": "delivery-report.md"
+    }
+  ],
+  "retiredCheckpointIds": [
+    "architecture.review",
+    "implementation.review"
+  ],
+  "checkpoints": [
+    {
+      "id": "idea.capture",
+      "label": "Idea approval",
+      "prerequisites": [],
+      "gateMode": "manual_input",
+      "allowedNext": [
+        "research.conduct"
+      ],
+      "optional": false
+    },
+    {
+      "id": "research.conduct",
+      "label": "Internet research",
+      "prerequisites": [
+        "idea.capture"
+      ],
+      "gateMode": "artifact_expected",
+      "expectedArtifactType": "research",
+      "allowedNext": [
+        "prd.create"
+      ],
+      "optional": false
+    },
+    {
+      "id": "prd.create",
+      "label": "Create PRD & architecture",
+      "prerequisites": [
+        "research.conduct"
+      ],
+      "gateMode": "artifact_expected",
+      "expectedArtifactType": "architecture",
+      "allowedNext": [
+        "implementation.build"
+      ],
+      "optional": false
+    },
+    {
+      "id": "implementation.build",
+      "label": "Implement & test",
+      "prerequisites": [
+        "prd.create"
+      ],
+      "gateMode": "artifact_expected",
+      "expectedArtifactType": "implementation-report",
+      "allowedNext": [
+        "review.auto"
+      ],
+      "optional": false
+    },
+    {
+      "id": "review.auto",
+      "label": "AI code review",
+      "prerequisites": [
+        "implementation.build"
+      ],
+      "gateMode": "artifact_expected",
+      "expectedArtifactType": "review-report",
+      "allowedNext": [
+        "docs.merge"
+      ],
+      "optional": false
+    },
+    {
+      "id": "docs.merge",
+      "label": "Document & merge",
+      "prerequisites": [
+        "review.auto"
+      ],
+      "gateMode": "artifact_expected",
+      "expectedArtifactType": "delivery-report",
+      "allowedNext": [
+        "delivery.done"
+      ],
+      "optional": false
+    },
+    {
+      "id": "delivery.done",
+      "label": "Done",
+      "prerequisites": [
+        "docs.merge"
+      ],
+      "gateMode": "terminal",
+      "allowedNext": [],
+      "optional": false
+    }
+  ]
+}

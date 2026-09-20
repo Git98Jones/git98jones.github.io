@@ -1,0 +1,22 @@
+{
+  "$schema": "../../Projects/tools/bmad-dashboard/packages/contracts/src/schemas/dashboard-config.schema.json",
+  "schemaVersion": "1.0.0",
+  "contractVersion": "1.0.0",
+  "repositoryRoot": ".",
+  "roots": {
+    "specs": "specs",
+    "inbox": "inbox",
+    "archive": "archive",
+    "runtime": ".bmad-dashboard"
+  },
+  "ui": {
+    "minimumDesktopWidth": 1024,
+    "ideScheme": "vscode"
+  },
+  "security": {
+    "allowedIdeSchemes": [
+      "vscode"
+    ],
+    "secretPatterns": []
+  }
+}

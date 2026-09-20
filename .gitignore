@@ -1,0 +1,6 @@
+
+# Local dashboard runtime and disposable worktrees
+.bmad-dashboard/
+specs/.dashboard-staging/
+.worktrees/
+.DS_Store
