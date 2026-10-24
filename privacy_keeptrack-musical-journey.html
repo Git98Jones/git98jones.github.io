@@ -183,7 +183,7 @@
         <article class="card">
           <h2>What KeepTrack does not collect</h2>
           <ul>
-            <li>No user accounts or profiles are required.</li>
+            <li>No developer-operated account or login is required. Instrument profiles organize your journal within the app.</li>
             <li>No analytics, advertising SDKs, or tracking technologies are used.</li>
             <li>No music lesson journal data is sent to a backend server operated for the app.</li>
             <li>No marketing databases are used.</li>
@@ -205,11 +205,11 @@
             <li>teacher feedback you choose to save in lesson notes</li>
             <li>practice sessions, metronome settings, practice totals, and manual day adjustments</li>
             <li>archive state and restore/delete history needed by the app</li>
-            <li>audio recordings you make of your own practice, and the names you give them (kept on that device only)</li>
-            <li>sheet music PDF files you choose to attach to a piece</li>
+            <li>practice audio recordings, their names, notes, favorites and associated piece information</li>
+            <li>attached sheet music PDFs, pages you scan into a PDF, score annotations and audio backing tracks</li>
             <li>sight-reading round results used to draw your progress graph</li>
             <li>instrument profiles and the repertoire, history, and reports scoped to each</li>
-            <li>the app appearance preference</li>
+            <li>weekly practice goals, reference links, and app appearance and language preferences</li>
           </ul>
           <p>
             Local journal data is stored with Apple's SwiftData framework. The
@@ -221,66 +221,76 @@
         <article class="card">
           <h2>Private iCloud sync</h2>
           <p>
-            When iCloud is available, supported journal records can sync through
-            the private CloudKit database attached to your own Apple iCloud
-            account. This sync is for your devices and does not use a public
-            database, shared database, teacher collaboration account, or
-            developer-operated journal backend.
+            When iCloud is available, supported journal records, attached sheet
+            music, score annotations and backing tracks can sync through the
+            private CloudKit database attached to your own Apple iCloud account.
+            Practice recordings use a separate sync path in that private database.
+            This sync is for your devices and does not use a public database,
+            shared database, teacher collaboration account or developer-operated
+            journal backend. Apple provides the iCloud service.
           </p>
           <p class="note">
-            If iCloud is signed out, restricted, unavailable, or full, the app
-            remains usable locally and shows sync availability status.
+            Sync depends on your iCloud account, app access, connection and
+            available storage. Uploads and downloads can take time. If iCloud
+            is signed out, restricted or unavailable, valid local content remains
+            usable; content that has not downloaded may be unavailable on that
+            device. Sync status is shown in the app.
           </p>
         </article>
 
         <article class="card">
           <h2>Microphone and practice recordings</h2>
           <p>
-            KeepTrack: Musical Journey can record you playing so you can listen
-            back to a piece later. The app asks for microphone access the first
-            time you start a recording. Recording only happens while you start
-            it, and every other part of the app keeps working if you decline the
-            prompt or turn microphone access off later in iOS Settings.
+            KeepTrack can record your playing so you can listen back later.
+            Microphone access is requested when you start recording. Declining
+            access or disabling it in iOS Settings leaves unrelated features
+            available. The app does not use speech recognition for these takes.
           </p>
           <p>
-            Recordings are written to a protected store inside the app's own
-            container and stay on the device that made them. They are not
-            uploaded to iCloud in this version, so they do not appear on your
-            other devices. Recordings are never sent to a server operated for
-            this app, never shared with any CloudKit database, are not used for
-            analytics or advertising, and are not processed by any AI service,
-            on device or remote.
+            Recordings are first saved inside the app's local container. In
+            version 2.2.0, the audio file and metadata, including its name,
+            annotation, favorite state, date, duration and associated piece,
+            can be uploaded to your private iCloud database and downloaded on
+            your other devices. Recordings are not sent to a developer-operated
+            server, used for advertising or analytics, or processed by an AI
+            service.
           </p>
           <p class="note">
-            You can rename or delete any recording in the app. Deleting a
-            recording removes it from your device permanently, because it is the
-            only copy.
+            You can rename or delete recordings in the app. Deleting a synced
+            recording also queues its deletion through private iCloud sync;
+            other devices may not receive the change until they reconnect.
+            Copies you exported or shared outside KeepTrack are separate.
           </p>
         </article>
 
         <article class="card">
           <h2>Sheet music files</h2>
           <p>
-            You can attach PDF sheet music to a piece. Files are chosen by you
-            through the system document picker; the app has no separate access to
-            your photo library, camera, or wider file system. Attached PDFs are
-            stored alongside your journal data and, like the rest of it, sync only
-            through your own private iCloud account. The app does not read the
-            contents of your PDFs for any purpose other than displaying them to
-            you in its built-in viewer.
+            Choose PDFs and audio backing tracks through the system document
+            picker, or choose Scan Sheet Music to capture pages with Apple's
+            document scanner. Camera permission is requested for scanning;
+            declining it leaves PDF import and unrelated features available.
+            Scanned pages are converted into an attached PDF on your device.
+            Selecting a file does not give the app general access to your files
+            or photo library.
+          </p>
+          <p>
+            Attached scores, your pen and highlight marks, and backing tracks
+            are stored with your journal and can sync through your own private
+            iCloud account. The app displays scores, lets you edit your marks
+            and export a marked PDF, and plays audio you attach. It does not
+            send this material to a remote AI service. Exporting or sharing a
+            file sends that copy only to the destination you choose.
           </p>
         </article>
 
         <article class="card">
           <h2>Notes and on-device processing</h2>
           <p>
-            The current app version supports written note entry. The app copy
-            and review screens state that raw note text is used only to create
-            an editable proposal and is discarded after save or reject.
-          </p>
-          <p class="note">
-            Only the structured fields you choose to save become part of your
-            local music lesson journal.
+            You can write and edit practice and lesson notes in the app. Saved
+            notes become part of your local journal and can sync through your
+            private iCloud account as supported journal records. KeepTrack does
+            not send note content to a remote AI service.
           </p>
         </article>
 
@@ -294,19 +304,19 @@
           </p>
           <p>
             The app uses purchase entitlement status only to unlock premium
-            features such as unlimited library items and Practice Mode.
+            features such as guided practice, additional instrument profiles and advanced tools. Payment details are handled by Apple; KeepTrack does not operate a payment server.
           </p>
         </article>
 
         <article class="card">
-          <h2>Sharing reports</h2>
+          <h2>Sharing reports and files</h2>
           <p>
             Teacher reports are generated on device from saved library data and
             previewed before sharing. A report may be copied or shared only when
             you choose a copy or share action.
           </p>
           <p>
-            If you share a report with another app or service, that destination
+            If you share a report, exported score or other file with another app or service, that destination
             is outside KeepTrack: Musical Journey and is governed by its own privacy practices.
           </p>
         </article>
@@ -354,7 +364,7 @@
       </section>
 
       <p class="footer">
-        Last updated: September 8, 2026. Return to the
+        Last updated: October 25, 2026. Applies to version 2.2.0. Return to the
         <a href="/keeptrack-musical-journey.html">KeepTrack: Musical Journey support page</a>.
       </p>
     </main>
